@@ -1,0 +1,15 @@
+{
+  "name": "PIT PACK #2926",
+  "description": "PIT PACK #2926 \u2014 one of 3,333 pixel pitbulls. ONE PACK. ONE CHAIN.",
+  "image": "https://eyescappy.github.io/Pitpack/nft/2926.png",
+  "attributes": [
+    {
+      "trait_type": "Background",
+      "value": "#5C26FF"
+    },
+    {
+      "trait_type": "Silhouette",
+      "value": "#FFFFFF"
+    }
+  ]
+}
