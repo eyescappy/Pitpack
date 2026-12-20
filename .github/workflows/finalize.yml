@@ -1,0 +1,24 @@
+name: Finalize PIT PACK metadata
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate metadata and clean zips
+        run: |
+          python3 scripts/generate-metadata.py
+          ls metadata | wc -l
+          ls nft | wc -l
+          git rm -q pit-pack-nft-*.zip
+          git rm -rq b64 || true
+      - name: Commit metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add PIT PACK metadata 1-3333, remove zips" || echo "nothing to commit"
+          git push
