@@ -91,12 +91,11 @@ footer .big span{color:var(--lime)}
 <p class="lead">Loyal. Bold. <b>Born to guard.</b> Every dog is a two-color pixel silhouette with its own pose, colors and style — chain and star tattoo on every single one.</p>
 <div class="btns"><a class="btn" href="#pack">Meet the Pack</a><a class="btn alt" href="#faq">Mint Info</a></div>
 </div>
-<div class="hero-dogs"><img src="nft/91.png" alt="PIT PACK #91 king"><img src="nft/23.png" alt="PIT PACK #23 devil"></div>
+<div class="hero-dogs" style="grid-template-columns:1fr"><img src="nft/91.png" alt="PIT PACK #91 king"></div>
 </div>
 </div>
 
 <div class="ticker"><div>ONE PACK ★ ONE CHAIN ★ PIT PACK ★ 3,333 ★ ONE PACK ★ ONE CHAIN ★ PIT PACK ★ 3,333 ★ ONE PACK ★ ONE CHAIN ★ PIT PACK ★ 3,333 ★&nbsp;</div></div>
-<div class="wall" id="wall"></div>
 <div class="stats"><div><b>3,333</b><span>Supply</span></div><div><b>04</b><span>Poses</span></div><div><b>02</b><span>Colors Each</span></div><div><b>01</b><span>Pack</span></div></div>
 
 <section id="pack">
@@ -143,9 +142,7 @@ footer .big span{color:var(--lime)}
 
 <footer><div class="big">One Pack.<br><span>One Chain.</span></div><div>PIT PACK © 2026 🐾</div></footer>
 <script>
-const wall=[91,1,23,145,6,55,108,171,3,63,8,7,36,45,54,99];
-document.getElementById('wall').innerHTML=wall.map(i=>`<img src="nft/${i}.png" alt="PIT PACK #${i}">`).join('');
-const ids=[1,23,91,145,6,3,55,108,171,63,8,7,36,45,54,99,117,135,153,189,207,333,777,1111,2222,3333];
+const ids=[1,23,145,108];
 document.getElementById('grid').innerHTML=ids.map(i=>`<figure class="card"><img loading="lazy" src="nft/${i}.png" alt="PIT PACK #${i}"><figcaption>PIT PACK <span>#${i}</span></figcaption></figure>`).join('');
 </script>
 </body></html>
