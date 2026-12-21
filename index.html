@@ -219,24 +219,43 @@ const ids=[1,23,145,108];
 document.getElementById('grid').innerHTML=ids.map(i=>`<figure class="card"><img loading="lazy" src="nft/${i}.png" alt="PIT PACK #${i}"><figcaption>PIT PACK <span>#${i}</span></figcaption></figure>`).join('');
 
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
-const dog=new Image();dog.src='nft/1.png';
+const dog=new Image();dog.crossOrigin='anonymous';dog.src='nft/1.png';
+let sprite=null,face=1,bob=0;
+function makeSprite(){
+ try{
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.drawImage(dog,0,0,256,256);const im=x.getImageData(0,0,256,256),d=im.data;
+  const bg=[d[0],d[1],d[2]],seen=new Uint8Array(256*256),q=[0,255,255*256,256*256-1];
+  const near=i=>{const j=i*4;return Math.abs(d[j]-bg[0])+Math.abs(d[j+1]-bg[1])+Math.abs(d[j+2]-bg[2])<90};
+  while(q.length){const i=q.pop();if(seen[i]||!near(i))continue;seen[i]=1;d[i*4+3]=0;
+   const px=i%256,py=(i/256)|0;
+   if(px>0)q.push(i-1);if(px<255)q.push(i+1);if(py>0)q.push(i-256);if(py<255)q.push(i+256)}
+  x.putImageData(im,0,0);sprite=c;
+ }catch(e){sprite=null}
+}
 let px=430,score=0,time=30,playing=false,items=[],last=0,spawn=0,keys={};
 const bestEl=document.getElementById('best');bestEl.textContent=localStorage.getItem('pitpack-best')||0;
 function draw(){
  ctx.clearRect(0,0,960,420);
  ctx.fillStyle='rgba(182,255,0,.12)';for(let x=0;x<960;x+=48)ctx.fillRect(x,0,2,420);
  ctx.fillStyle='#b6ff00';ctx.fillRect(0,386,960,6);
- if(dog.complete)ctx.drawImage(dog,px,292,96,96);else{ctx.fillStyle='#fff';ctx.fillRect(px,292,96,96)}
+ bob+=playing?0.35:0.08;const bounce=playing?Math.abs(Math.sin(bob))*16:Math.sin(bob)*4;
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(px+62,392,58-bounce,10,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(px+62,392-bounce);ctx.scale(face,1);ctx.rotate(playing?Math.sin(bob)*0.06:0);
+ ctx.imageSmoothingEnabled=false;
+ if(sprite)ctx.drawImage(sprite,-78,-156,156,156);
+ else if(dog.complete)ctx.drawImage(dog,-62,-124,124,124);
+ ctx.restore();
  ctx.font='38px serif';items.forEach(o=>ctx.fillText(o.bad?'💣':'⭐',o.x,o.y));
  if(!playing){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#b6ff00';ctx.font='900 54px Arial';ctx.textAlign='center';ctx.fillText(score?'SCORE '+score:'PACK HUNT',480,205);ctx.fillStyle='#fff';ctx.font='700 22px Arial';ctx.fillText('Catch ⭐  •  Avoid 💣  •  30 seconds',480,248);ctx.textAlign='left'}
 }
 function loop(t){
  if(!playing)return;const dt=Math.min(50,t-last);last=t;
- if(keys.left)px-=0.55*dt;if(keys.right)px+=0.55*dt;px=Math.max(0,Math.min(864,px));
+ if(keys.left){px-=0.55*dt;face=-1}if(keys.right){px+=0.55*dt;face=1}px=Math.max(0,Math.min(836,px));
  spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*900,y:-20,bad:Math.random()<.28,v:2.2+Math.random()*2.4});spawn=420}
  items.forEach(o=>o.y+=o.v*dt/16);
  items=items.filter(o=>{
-  const hit=o.y>300&&o.y<392&&o.x>px-10&&o.x<px+92;
+  const hit=o.y>260&&o.y<392&&o.x>px-6&&o.x<px+124;
   if(hit){score+=o.bad?-15:10;if(score<0)score=0;document.getElementById('score').textContent=score;return false}
   return o.y<440});
  draw();requestAnimationFrame(loop);
@@ -254,8 +273,8 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=tru
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
 const hold=(id,k)=>{const el=document.getElementById(id);el.onpointerdown=()=>keys[k]=true;el.onpointerup=el.onpointerleave=()=>keys[k]=false};
 hold('leftBtn','left');hold('rightBtn','right');
-cv.onpointermove=e=>{const r=cv.getBoundingClientRect();px=Math.max(0,Math.min(864,(e.clientX-r.left)/r.width*960-48))};
-dog.onload=draw;draw();
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect();const nx=Math.max(0,Math.min(836,(e.clientX-r.left)/r.width*960-62));if(nx<px-2)face=-1;if(nx>px+2)face=1;px=nx};
+dog.onload=()=>{makeSprite();draw()};draw();
 document.getElementById('useChar').onclick=()=>{
  const id=Math.max(1,Math.min(3333,parseInt(document.getElementById('charId').value)||1));
  document.getElementById('charId').value=id;
