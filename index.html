@@ -78,6 +78,11 @@ footer .big span{color:var(--lime)}
 .game-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .game-btns button{font-family:"Archivo Black";text-transform:uppercase;border:0;padding:15px 22px;background:var(--lime);cursor:pointer}
 .game-btns button.alt{background:var(--orange);color:#fff}
+.char-picker{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.char-picker img{width:64px;height:64px;border:4px solid var(--lime);image-rendering:pixelated}
+.char-picker input{font-family:"Archivo Black";font-size:18px;padding:14px;width:170px;border:4px solid var(--lime);background:#111;color:#fff}
+.char-picker button{font-family:"Archivo Black";text-transform:uppercase;border:0;padding:16px 20px;background:var(--orange);color:#fff;cursor:pointer}
+.char-picker span{font-weight:700;color:#ddd}
 .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .phase{border:4px solid var(--ink);background:#fff;padding:27px;position:relative}
 .phase b{font-family:"Archivo Black";font-size:44px;color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
@@ -165,9 +170,10 @@ footer .big span{color:var(--lime)}
 <p class="sub">The planned holder mini-game, playable now as a demo: move the pitbull, catch stars for Pack Points, avoid the bombs. 30 seconds. How many can you hunt?</p>
 <div class="game-wrap">
 <div class="game-top"><div>Score <span id="score">0</span></div><div>Time <span id="time">30</span>s</div><div>Best <span id="best">0</span></div></div>
+<div class="char-picker"><img id="charPreview" src="nft/1.png" alt="Your PIT PACK character"><input id="charId" type="number" min="1" max="3333" value="1" aria-label="NFT token ID"><button id="useChar">Use My NFT</button><span id="charLabel">Playing as PIT PACK #1 — enter your token ID (1–3333)</span></div>
 <canvas id="game" width="960" height="420"></canvas>
 <div class="game-btns"><button id="startGame">▶ Start Hunt</button><button class="alt" id="leftBtn">◀ Left</button><button class="alt" id="rightBtn">Right ▶</button></div>
-<p style="margin-top:16px;line-height:1.6;color:#ddd">Keyboard: ← → or A/D. Phone: drag on the game or use Left/Right. Holder version plan: points go to the Pack Points leaderboard for raffles and rewards.</p>
+<p style="margin-top:16px;line-height:1.6;color:#ddd">Keyboard: ← → or A/D. Phone: drag on the game or use Left/Right. Pick your own NFT above by token ID — holder version will verify wallet ownership, and points go to the Pack Points leaderboard for raffles and rewards.</p>
 </div>
 </section>
 
@@ -250,5 +256,13 @@ const hold=(id,k)=>{const el=document.getElementById(id);el.onpointerdown=()=>ke
 hold('leftBtn','left');hold('rightBtn','right');
 cv.onpointermove=e=>{const r=cv.getBoundingClientRect();px=Math.max(0,Math.min(864,(e.clientX-r.left)/r.width*960-48))};
 dog.onload=draw;draw();
+document.getElementById('useChar').onclick=()=>{
+ const id=Math.max(1,Math.min(3333,parseInt(document.getElementById('charId').value)||1));
+ document.getElementById('charId').value=id;
+ dog.src='nft/'+id+'.png';
+ document.getElementById('charPreview').src='nft/'+id+'.png';
+ document.getElementById('charLabel').textContent='Playing as PIT PACK #'+id+' 🐾';
+ draw();
+};
 </script>
 </body></html>
