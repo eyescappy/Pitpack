@@ -70,6 +70,24 @@ h2 span{color:transparent;-webkit-text-stroke:3px var(--ink)}
 footer{background:var(--ink);color:var(--paper);padding:52px 4vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:22px}
 footer .big{font-family:"Archivo Black";text-transform:uppercase;font-size:clamp(30px,5vw,58px);line-height:.9}
 footer .big span{color:var(--lime)}
+
+.game-wrap{background:var(--ink);color:var(--paper);border:5px solid var(--ink);padding:26px;box-shadow:12px 12px 0 var(--lime)}
+.game-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:"Archivo Black";text-transform:uppercase;margin-bottom:18px}
+.game-top span{color:var(--lime)}
+#game{width:100%;height:420px;display:block;background:linear-gradient(#172b05,#0b0b0b);border:4px solid var(--lime);touch-action:none}
+.game-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.game-btns button{font-family:"Archivo Black";text-transform:uppercase;border:0;padding:15px 22px;background:var(--lime);cursor:pointer}
+.game-btns button.alt{background:var(--orange);color:#fff}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.phase{border:4px solid var(--ink);background:#fff;padding:27px;position:relative}
+.phase b{font-family:"Archivo Black";font-size:44px;color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
+.phase h3{font-family:"Archivo Black";text-transform:uppercase;margin:12px 0}.phase p,.phase li{line-height:1.65}
+.phase ul{padding-left:19px}
+.mint-table{border:5px solid var(--ink);background:#fff}
+.mint-table div{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid #e5dfca}
+.mint-table div:last-child{border:0}.mint-table span,.mint-table b{padding:19px 22px}
+.mint-table span{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.mint-table b{font-family:"Archivo Black";text-transform:uppercase}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.wall{grid-template-columns:repeat(4,1fr)}.poses{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}nav{display:none}h1 .pack{margin-left:18px}}
 @media(max-width:520px){.poses{grid-template-columns:1fr}}
 </style></head><body>
@@ -80,7 +98,7 @@ footer .big span{color:var(--lime)}
 </span>
 <span class="wordmark"><b>PIT PACK</b><span>ONE PACK ONE CHAIN</span></span>
 </a>
-<nav><a href="#pack">The Pack</a><a href="#poses">Poses</a><a href="#utility">Utility</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#pack">The Pack</a><a href="#game-section">Game</a><a href="#roadmap">Roadmap</a><a href="#mint">Mint</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <div class="hero">
@@ -128,12 +146,61 @@ footer .big span{color:var(--lime)}
 </div>
 </section>
 
+
+<section id="traits">
+<div class="sec-head"><span class="sec-num">04</span><h2>Traits &amp; <span>Rarity</span></h2></div>
+<p class="sub">Every PIT PACK is built from the same guard-dog DNA, then mixed by pose, accessory, background and silhouette color.</p>
+<div class="cards3">
+<div class="box"><h3>🐾 Pose</h3><p>Sitting, standing, lying down and standing tall. Standing tall is the rarest stance in the pack.</p></div>
+<div class="box"><h3>👑 Accessory</h3><p>Cap, crown, devil horns, halo, mohawk, boxer gloves, headphones, cowboy hat and more.</p></div>
+<div class="box"><h3>🎨 Two Colors</h3><p>One background, one silhouette. Clean, bold and readable at any size — from PFP to poster.</p></div>
+<div class="box"><h3>⛓️ Chain</h3><p>The signature chain marks every member of the pack.</p></div>
+<div class="box"><h3>⭐ Star Tattoo</h3><p>The star is the pack mark — also the center of the PIT PACK paw logo.</p></div>
+<div class="box"><h3>🔢 3,333 Unique</h3><p>Complete collection, audited: 3,333 images, 3,333 metadata files, no duplicates.</p></div>
+</div>
+</section>
+
+<section id="game-section" class="dark">
+<div class="sec-head"><span class="sec-num">05</span><h2>Pack <span>Hunt</span></h2></div>
+<p class="sub">The planned holder mini-game, playable now as a demo: move the pitbull, catch stars for Pack Points, avoid the bombs. 30 seconds. How many can you hunt?</p>
+<div class="game-wrap">
+<div class="game-top"><div>Score <span id="score">0</span></div><div>Time <span id="time">30</span>s</div><div>Best <span id="best">0</span></div></div>
+<canvas id="game" width="960" height="420"></canvas>
+<div class="game-btns"><button id="startGame">▶ Start Hunt</button><button class="alt" id="leftBtn">◀ Left</button><button class="alt" id="rightBtn">Right ▶</button></div>
+<p style="margin-top:16px;line-height:1.6;color:#ddd">Keyboard: ← → or A/D. Phone: drag on the game or use Left/Right. Holder version plan: points go to the Pack Points leaderboard for raffles and rewards.</p>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="sec-head"><span class="sec-num">06</span><h2>Road<span>map</span></h2></div>
+<p class="sub">Simple and honest. No fake promises — each phase ships before the next one is hyped.</p>
+<div class="road">
+<div class="phase"><b>01</b><h3>The Pack Forms</h3><ul><li>3,333 collection complete</li><li>Website + branding live</li><li>X account + community</li><li>Collabs &amp; allowlist</li></ul></div>
+<div class="phase"><b>02</b><h3>Mint Day</h3><ul><li>Chain, price &amp; date announced</li><li>GTD / FCFS / Public stages</li><li>Reveal after mint</li><li>Holder verification</li></ul></div>
+<div class="phase"><b>03</b><h3>Pack Utility</h3><ul><li>Pack Pass collab priority</li><li>Pack Points missions</li><li>Holder raffles</li><li>Holder chat &amp; roles</li></ul></div>
+<div class="phase"><b>04</b><h3>Pack Hunt</h3><ul><li>Holder mini-game + leaderboard</li><li>PFP evolve with points</li><li>Next drop holder access</li><li>Merch &amp; PFP maker</li></ul></div>
+</div>
+</section>
+
+<section id="mint">
+<div class="sec-head"><span class="sec-num">07</span><h2>Mint <span>Details</span></h2></div>
+<p class="sub">Locked facts now, the rest announced before mint — never after.</p>
+<div class="mint-table">
+<div><span>Supply</span><b>3,333</b></div>
+<div><span>Collection</span><b>Complete ✓</b></div>
+<div><span>Chain</span><b>To be announced</b></div>
+<div><span>Mint Price</span><b>To be announced</b></div>
+<div><span>Stages</span><b>GTD / FCFS / Public</b></div>
+<div><span>Mint Date</span><b>To be announced</b></div>
+</div>
+</section>
+
 <div class="cta"><h2>Pull up to<br>the Pack</h2>
 <p>Mint date, chain, price and allocation will be announced soon. The official link will be posted here first — beware of fake links.</p>
 <a class="btn" href="#faq">Mint Info</a></div>
 
 <section id="faq" class="faq">
-<div class="sec-head"><span class="sec-num">04</span><h2>FAQ</h2></div>
+<div class="sec-head"><span class="sec-num">08</span><h2>FAQ</h2></div>
 <div><h3>What is PIT PACK?</h3><p>3,333 pixel-art pitbull NFTs. One pack, one chain.</p></div>
 <div><h3>What is the supply?</h3><p>3,333 total. The full collection is complete — every image and metadata file is done.</p></div>
 <div><h3>When is the mint?</h3><p>To be announced. Nothing is live yet.</p></div>
@@ -144,5 +211,44 @@ footer .big span{color:var(--lime)}
 <script>
 const ids=[1,23,145,108];
 document.getElementById('grid').innerHTML=ids.map(i=>`<figure class="card"><img loading="lazy" src="nft/${i}.png" alt="PIT PACK #${i}"><figcaption>PIT PACK <span>#${i}</span></figcaption></figure>`).join('');
+
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const dog=new Image();dog.src='nft/1.png';
+let px=430,score=0,time=30,playing=false,items=[],last=0,spawn=0,keys={};
+const bestEl=document.getElementById('best');bestEl.textContent=localStorage.getItem('pitpack-best')||0;
+function draw(){
+ ctx.clearRect(0,0,960,420);
+ ctx.fillStyle='rgba(182,255,0,.12)';for(let x=0;x<960;x+=48)ctx.fillRect(x,0,2,420);
+ ctx.fillStyle='#b6ff00';ctx.fillRect(0,386,960,6);
+ if(dog.complete)ctx.drawImage(dog,px,292,96,96);else{ctx.fillStyle='#fff';ctx.fillRect(px,292,96,96)}
+ ctx.font='38px serif';items.forEach(o=>ctx.fillText(o.bad?'💣':'⭐',o.x,o.y));
+ if(!playing){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#b6ff00';ctx.font='900 54px Arial';ctx.textAlign='center';ctx.fillText(score?'SCORE '+score:'PACK HUNT',480,205);ctx.fillStyle='#fff';ctx.font='700 22px Arial';ctx.fillText('Catch ⭐  •  Avoid 💣  •  30 seconds',480,248);ctx.textAlign='left'}
+}
+function loop(t){
+ if(!playing)return;const dt=Math.min(50,t-last);last=t;
+ if(keys.left)px-=0.55*dt;if(keys.right)px+=0.55*dt;px=Math.max(0,Math.min(864,px));
+ spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*900,y:-20,bad:Math.random()<.28,v:2.2+Math.random()*2.4});spawn=420}
+ items.forEach(o=>o.y+=o.v*dt/16);
+ items=items.filter(o=>{
+  const hit=o.y>300&&o.y<392&&o.x>px-10&&o.x<px+92;
+  if(hit){score+=o.bad?-15:10;if(score<0)score=0;document.getElementById('score').textContent=score;return false}
+  return o.y<440});
+ draw();requestAnimationFrame(loop);
+}
+document.getElementById('startGame').onclick=()=>{
+ score=0;time=30;items=[];px=430;playing=true;last=performance.now();
+ document.getElementById('score').textContent=0;document.getElementById('time').textContent=30;
+ const iv=setInterval(()=>{time--;document.getElementById('time').textContent=Math.max(0,time);
+  if(time<=0){clearInterval(iv);playing=false;
+   const best=Math.max(score,+(localStorage.getItem('pitpack-best')||0));
+   localStorage.setItem('pitpack-best',best);bestEl.textContent=best;draw()}},1000);
+ requestAnimationFrame(loop);
+};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
+const hold=(id,k)=>{const el=document.getElementById(id);el.onpointerdown=()=>keys[k]=true;el.onpointerup=el.onpointerleave=()=>keys[k]=false};
+hold('leftBtn','left');hold('rightBtn','right');
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect();px=Math.max(0,Math.min(864,(e.clientX-r.left)/r.width*960-48))};
+dog.onload=draw;draw();
 </script>
 </body></html>
