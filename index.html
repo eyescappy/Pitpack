@@ -134,7 +134,7 @@ section[id]{scroll-margin-top:96px}
 #gtd h2 span{color:var(--lime);-webkit-text-stroke:3px var(--lime)}
 #gtd .btn{display:inline-block}
 .cards3{align-items:start}
-@media(max-width:640px){#pack .grid{grid-template-columns:1fr 1fr;gap:10px}#pack .card figcaption{padding:9px 10px;font-size:14px}.eyebrow{letter-spacing:.22em}}
+@media(max-width:640px){#pack .grid{grid-template-columns:1fr 1fr;gap:10px}#pack .card figcaption{padding:9px 10px;font-size:13px;white-space:nowrap}#pack .card figcaption span{color:var(--ink)}.eyebrow{letter-spacing:.22em}}
 @media(max-width:520px){.mint-table div{grid-template-columns:.8fr 1.2fr}.mint-table span,.mint-table b{padding:15px 14px}.mint-table b{font-size:14px}.lead{font-size:18px}.hero{padding-top:40px}section{padding:60px 4vw}}
 </style></head><body>
 <header>
@@ -292,7 +292,7 @@ section[id]{scroll-margin-top:96px}
 <footer><div class="big">One Pack.<br><span>One Chain.</span></div><div>PIT PACK © 2026 🐾</div><p style="margin-top:14px"><a href="#gtd" style="color:var(--lime);font-weight:700">Join GTD</a> · <a href="#mint" style="color:var(--lime);font-weight:700">Mint Details</a> · <a href="https://x.com/PitPackRH" target="_blank" rel="noopener" style="color:var(--lime);font-weight:700">𝕏 @PitPackRH</a></p></footer>
 <script>
 const ids=[91,1,23,3,55,8,2026,456,2222,777,123,3333];
-document.getElementById('grid').innerHTML=ids.map(i=>`<figure class="card"><img loading="lazy" src="nft/${i}.png" alt="PIT PACK #${i}"><figcaption>PIT PACK <span>#${i}</span></figcaption></figure>`).join('');
+document.getElementById('grid').innerHTML=ids.map(i=>`<figure class="card"><img loading="lazy" src="nft/${i}.png" alt="PIT PACK #${i}"><figcaption><span>PIT PACK #${i}</span></figcaption></figure>`).join('');
 
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 const dog=new Image();dog.crossOrigin='anonymous';dog.src='nft/1.png';
