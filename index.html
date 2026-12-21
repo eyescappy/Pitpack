@@ -93,6 +93,23 @@ footer .big span{color:var(--lime)}
 .mint-table div:last-child{border:0}.mint-table span,.mint-table b{padding:19px 22px}
 .mint-table span{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
 .mint-table b{font-family:"Archivo Black";text-transform:uppercase}
+
+.upgrade-grid{display:grid;grid-template-columns:420px 1fr;gap:34px;align-items:start}
+.up-preview{position:relative;border:6px solid var(--ink);background:#111;aspect-ratio:1;overflow:hidden}
+.up-preview img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.up-preview .aura{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px var(--aura,#b6ff00);border:10px solid var(--aura,#b6ff00)}
+.up-badge{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--lime);font-family:"Archivo Black";padding:10px 14px;text-transform:uppercase}
+.up-crown{position:absolute;top:8px;right:16px;font-size:54px;filter:drop-shadow(3px 3px 0 #000)}
+.levels{display:grid;gap:12px;margin:22px 0}
+.level{display:flex;justify-content:space-between;gap:14px;border:4px solid var(--ink);background:#fff;padding:16px 18px;font-weight:700}
+.level.on{background:var(--lime)}
+.level b{font-family:"Archivo Black";text-transform:uppercase}
+.up-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.up-actions button{font-family:"Archivo Black";text-transform:uppercase;border:0;padding:17px 24px;background:var(--ink);color:var(--lime);cursor:pointer}
+.up-actions button:disabled{opacity:.35;cursor:not-allowed}
+.points{font-family:"Archivo Black";font-size:22px}
+.note{line-height:1.65;margin-top:18px}
+@media(max-width:860px){.upgrade-grid{grid-template-columns:1fr}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.wall{grid-template-columns:repeat(4,1fr)}.poses{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}nav{display:none}h1 .pack{margin-left:18px}}
 @media(max-width:520px){.poses{grid-template-columns:1fr}}
 </style></head><body>
@@ -172,13 +189,29 @@ footer .big span{color:var(--lime)}
 <div class="game-top"><div>Score <span id="score">0</span></div><div>Time <span id="time">30</span>s</div><div>Best <span id="best">0</span></div></div>
 <div class="char-picker"><img id="charPreview" src="nft/1.png" alt="Your PIT PACK character"><input id="charId" type="number" min="1" max="3333" value="1" aria-label="NFT token ID"><button id="useChar">Use My NFT</button><span id="charLabel">Playing as PIT PACK #1 — enter your token ID (1–3333)</span></div>
 <canvas id="game" width="960" height="420"></canvas>
-<div class="game-btns"><button id="startGame">▶ Start Hunt</button><button class="alt" id="leftBtn">◀ Left</button><button class="alt" id="rightBtn">Right ▶</button></div>
-<p style="margin-top:16px;line-height:1.6;color:#ddd">Keyboard: ← → or A/D. Phone: drag on the game or use Left/Right. Pick your own NFT above by token ID — holder version will verify wallet ownership, and points go to the Pack Points leaderboard for raffles and rewards.</p>
+<div class="game-btns"><button id="startGame">▶ Start Hunt</button><button class="alt" id="leftBtn">◀ Left</button><button class="alt" id="rightBtn">Right ▶</button><button class="alt" id="jumpBtn">⬆ Jump</button></div>
+<p style="margin-top:16px;line-height:1.6;color:#ddd">Keyboard: ← → move, Space/↑ jump. Phone: drag to move, Jump button to leap. Chain stars for combo bonus! Pick your own NFT above by token ID — holder version will verify wallet ownership, and points go to the Pack Points leaderboard for raffles and rewards.</p>
+</div>
+</section>
+
+
+<section id="upgrade">
+<div class="sec-head"><span class="sec-num">06</span><h2>Upgrade <span>Lab</span></h2></div>
+<p class="sub">Earn Pack Points in Pack Hunt, then evolve your dog. Higher level = stronger aura, crown and title — in game, on your profile, and later in the NFT metadata.</p>
+<div class="upgrade-grid">
+<div class="up-preview"><img id="upImg" src="nft/1.png" alt="Your upgraded PIT PACK"><div class="aura" id="upAura"></div><div class="up-crown" id="upCrown"></div><div class="up-badge" id="upBadge">LV.1 PUP</div></div>
+<div>
+<div class="points">⭐ Pack Points: <span id="points">0</span></div>
+<p class="note">Playing as <b id="upToken">PIT PACK #1</b> — change the token ID in Pack Hunt above, this lab follows it. Points from every hunt are added here.</p>
+<div class="levels" id="levels"></div>
+<div class="up-actions"><button id="upgradeBtn">⬆ Upgrade</button><span id="upMsg" style="font-weight:700"></span></div>
+<p class="note"><b>OpenSea connection (after mint):</b> connect wallet → we verify you own the token → your level is saved as metadata attributes (<b>Level</b> + <b>Evolution</b>) → metadata refresh on OpenSea shows the new traits. The original artwork stays the same; the aura/crown evolution shows in game, profile and upgraded PFP. Dynamic image on OpenSea needs a dynamic tokenURI contract, decided before mint.</p>
+</div>
 </div>
 </section>
 
 <section id="roadmap">
-<div class="sec-head"><span class="sec-num">06</span><h2>Road<span>map</span></h2></div>
+<div class="sec-head"><span class="sec-num">07</span><h2>Road<span>map</span></h2></div>
 <p class="sub">Simple and honest. No fake promises — each phase ships before the next one is hyped.</p>
 <div class="road">
 <div class="phase"><b>01</b><h3>The Pack Forms</h3><ul><li>3,333 collection complete</li><li>Website + branding live</li><li>X account + community</li><li>Collabs &amp; allowlist</li></ul></div>
@@ -189,7 +222,7 @@ footer .big span{color:var(--lime)}
 </section>
 
 <section id="mint">
-<div class="sec-head"><span class="sec-num">07</span><h2>Mint <span>Details</span></h2></div>
+<div class="sec-head"><span class="sec-num">08</span><h2>Mint <span>Details</span></h2></div>
 <p class="sub">Locked facts now, the rest announced before mint — never after.</p>
 <div class="mint-table">
 <div><span>Supply</span><b>3,333</b></div>
@@ -206,7 +239,7 @@ footer .big span{color:var(--lime)}
 <a class="btn" href="#faq">Mint Info</a></div>
 
 <section id="faq" class="faq">
-<div class="sec-head"><span class="sec-num">08</span><h2>FAQ</h2></div>
+<div class="sec-head"><span class="sec-num">09</span><h2>FAQ</h2></div>
 <div><h3>What is PIT PACK?</h3><p>3,333 pixel-art pitbull NFTs. One pack, one chain.</p></div>
 <div><h3>What is the supply?</h3><p>3,333 total. The full collection is complete — every image and metadata file is done.</p></div>
 <div><h3>When is the mint?</h3><p>To be announced. Nothing is live yet.</p></div>
@@ -230,49 +263,79 @@ function makeSprite(){
   while(q.length){const i=q.pop();if(seen[i]||!near(i))continue;seen[i]=1;d[i*4+3]=0;
    const px=i%256,py=(i/256)|0;
    if(px>0)q.push(i-1);if(px<255)q.push(i+1);if(py>0)q.push(i-256);if(py<255)q.push(i+256)}
-  x.putImageData(im,0,0);sprite=c;
+  x.putImageData(im,0,0);
+  let minX=256,minY=256,maxX=0,maxY=0;
+  for(let yy=0;yy<256;yy++)for(let xx=0;xx<256;xx++)if(d[(yy*256+xx)*4+3]>0){if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy}
+  const w=Math.max(1,maxX-minX+1),h=Math.max(1,maxY-minY+1),c2=document.createElement('canvas');
+  c2.width=w;c2.height=h;c2.getContext('2d').drawImage(c,minX,minY,w,h,0,0,w,h);sprite=c2;
  }catch(e){sprite=null}
 }
-let px=430,score=0,time=30,playing=false,items=[],last=0,spawn=0,keys={};
+let px=430,score=0,time=30,playing=false,items=[],last=0,spawn=0,keys={},py=0,vy=0,combo=0,shake=0,parts=[],floats=[],scroll=0;
 const bestEl=document.getElementById('best');bestEl.textContent=localStorage.getItem('pitpack-best')||0;
 function draw(){
- ctx.clearRect(0,0,960,420);
- ctx.fillStyle='rgba(182,255,0,.12)';for(let x=0;x<960;x+=48)ctx.fillRect(x,0,2,420);
- ctx.fillStyle='#b6ff00';ctx.fillRect(0,386,960,6);
- bob+=playing?0.35:0.08;const bounce=playing?Math.abs(Math.sin(bob))*16:Math.sin(bob)*4;
- ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(px+62,392,58-bounce,10,0,0,7);ctx.fill();
- ctx.save();ctx.translate(px+62,392-bounce);ctx.scale(face,1);ctx.rotate(playing?Math.sin(bob)*0.06:0);
- ctx.imageSmoothingEnabled=false;
- if(sprite)ctx.drawImage(sprite,-78,-156,156,156);
+ ctx.clearRect(0,0,960,420);ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
+ const sky=ctx.createLinearGradient(0,0,0,420);sky.addColorStop(0,'#0d2403');sky.addColorStop(.7,'#173d06');sky.addColorStop(1,'#0b0b0b');
+ ctx.fillStyle=sky;ctx.fillRect(-20,-20,1000,460);
+ ctx.fillStyle='#b6ff00';ctx.beginPath();ctx.arc(850,72,42,0,7);ctx.fill();
+ ctx.fillStyle='#0d2403';ctx.beginPath();ctx.arc(832,60,38,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<40;i++){const sx=(i*137-scroll*.15)%960;ctx.fillRect(sx<0?sx+960:sx,(i*53)%170+12,3,3)}
+ ctx.fillStyle='#102a04';for(let i=0;i<12;i++){const bx=((i*120-scroll*.45)%1200+1200)%1200-120,bh=90+(i*47)%130;ctx.fillRect(bx,386-bh,86,bh);
+  ctx.fillStyle='rgba(182,255,0,.55)';for(let wy=386-bh+14;wy<370;wy+=24)for(let wx=bx+12;wx<bx+70;wx+=22)if((wx+wy+i)%3)ctx.fillRect(wx,wy,9,11);ctx.fillStyle='#102a04'}
+ ctx.fillStyle='#081a02';ctx.fillRect(-20,386,1000,40);
+ ctx.fillStyle='#b6ff00';ctx.fillRect(-20,386,1000,6);
+ ctx.fillStyle='rgba(182,255,0,.35)';for(let i=0;i<20;i++){const gx=((i*90-scroll)%1080+1080)%1080-60;ctx.fillRect(gx,398,42,5)}
+ bob+=playing?0.42:0.08;const run=playing&&(keys.left||keys.right);
+ const bounce=py<0?0:(run?Math.abs(Math.sin(bob))*13:Math.sin(bob)*3);
+ const squash=py<0?1.06:(run?1+Math.sin(bob*2)*.045:1);
+ ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(px+62,394,Math.max(24,58+py*.25),10,0,0,7);ctx.fill();
+ ctx.save();if(typeof LEVELS!=='undefined'){ctx.shadowColor=LEVELS[getLevel(curToken)-1].aura;ctx.shadowBlur=getLevel(curToken)>1?26:0}ctx.translate(px+62,392+py-bounce);ctx.scale(face*squash,2-squash>0?1/Math.sqrt(squash):1);
+ ctx.rotate(py<0?-0.08*face:(run?Math.sin(bob)*0.05:0));ctx.imageSmoothingEnabled=false;
+ if(sprite){const ar=sprite.width/sprite.height,hh=168,ww=hh*ar;ctx.drawImage(sprite,-ww/2,-hh,ww,hh)}
  else if(dog.complete)ctx.drawImage(dog,-62,-124,124,124);
+ ctx.restore();
+ parts=parts.filter(o=>o.life>0);parts.forEach(o=>{o.life--;o.x+=o.vx;o.y+=o.vy;o.vy+=.12;ctx.globalAlpha=Math.max(0,o.life/28);ctx.fillStyle=o.col;ctx.fillRect(o.x,o.y,o.s,o.s);ctx.globalAlpha=1});
+ floats=floats.filter(o=>o.life>0);floats.forEach(o=>{o.life--;o.y-=1.4;ctx.globalAlpha=Math.max(0,o.life/42);ctx.fillStyle=o.col;ctx.font='900 30px Arial';ctx.fillText(o.txt,o.x,o.y);ctx.globalAlpha=1});
  ctx.restore();
  ctx.font='38px serif';items.forEach(o=>ctx.fillText(o.bad?'💣':'⭐',o.x,o.y));
  if(!playing){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#b6ff00';ctx.font='900 54px Arial';ctx.textAlign='center';ctx.fillText(score?'SCORE '+score:'PACK HUNT',480,205);ctx.fillStyle='#fff';ctx.font='700 22px Arial';ctx.fillText('Catch ⭐  •  Avoid 💣  •  30 seconds',480,248);ctx.textAlign='left'}
 }
 function loop(t){
  if(!playing)return;const dt=Math.min(50,t-last);last=t;
- if(keys.left){px-=0.55*dt;face=-1}if(keys.right){px+=0.55*dt;face=1}px=Math.max(0,Math.min(836,px));
- spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*900,y:-20,bad:Math.random()<.28,v:2.2+Math.random()*2.4});spawn=420}
+ const spd=0.55+Math.min(.35,(30-time)*.012);
+ if(keys.left){px-=spd*dt;face=-1;scroll-=dt*.35}if(keys.right){px+=spd*dt;face=1;scroll+=dt*.35}
+ px=Math.max(0,Math.min(836,px));
+ if(py<0||vy<0){vy+=0.055*dt;py+=vy*dt/16;if(py>=0){py=0;vy=0;for(let i=0;i<10;i++)parts.push({x:px+30+Math.random()*70,y:388,vx:(Math.random()-.5)*3,vy:-Math.random()*2,life:24,s:5,col:'#b6ff00'})}}
+ if((keys.left||keys.right)&&py===0&&Math.random()<.55)parts.push({x:px+62-face*46,y:386,vx:-face*(1+Math.random()*2),vy:-Math.random()*1.6,life:26,s:4+Math.random()*5,col:'rgba(220,255,170,1)'});
+ spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*900,y:-20,bad:Math.random()<.28,v:2.2+Math.random()*2.4});spawn=Math.max(250,430-(30-time)*7)}
  items.forEach(o=>o.y+=o.v*dt/16);
  items=items.filter(o=>{
-  const hit=o.y>260&&o.y<392&&o.x>px-6&&o.x<px+124;
-  if(hit){score+=o.bad?-15:10;if(score<0)score=0;document.getElementById('score').textContent=score;return false}
-  return o.y<440});
+  const hit=o.y>240+py&&o.y<392+py&&o.x>px-8&&o.x<px+126;
+  if(hit){
+   if(o.bad){combo=0;score-=15;shake=16;floats.push({x:o.x-8,y:o.y,txt:'-15 💥',col:'#ff6b00',life:44});
+    for(let i=0;i<16;i++)parts.push({x:o.x+16,y:o.y,vx:(Math.random()-.5)*6,vy:(Math.random()-.7)*5,life:30,s:6,col:'#ff6b00'})}
+   else{combo++;const gain=10+Math.min(20,(combo-1)*2);score+=gain;
+    floats.push({x:o.x-8,y:o.y,txt:'+'+gain+(combo>2?' x'+combo:''),col:'#b6ff00',life:44});
+    for(let i=0;i<12;i++)parts.push({x:o.x+16,y:o.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4,life:28,s:5,col:'#ffe600'})}
+   if(score<0)score=0;document.getElementById('score').textContent=score;return false}
+  if(o.y>=440&&!o.bad)combo=0;return o.y<440});
  draw();requestAnimationFrame(loop);
 }
 document.getElementById('startGame').onclick=()=>{
- score=0;time=30;items=[];px=430;playing=true;last=performance.now();
+ score=0;time=30;items=[];px=430;py=0;vy=0;combo=0;parts=[];floats=[];playing=true;last=performance.now();
  document.getElementById('score').textContent=0;document.getElementById('time').textContent=30;
  const iv=setInterval(()=>{time--;document.getElementById('time').textContent=Math.max(0,time);
   if(time<=0){clearInterval(iv);playing=false;
    const best=Math.max(score,+(localStorage.getItem('pitpack-best')||0));
-   localStorage.setItem('pitpack-best',best);bestEl.textContent=best;draw()}},1000);
+   localStorage.setItem('pitpack-best',best);bestEl.textContent=best;addPoints(score);draw()}},1000);
  requestAnimationFrame(loop);
 };
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false});
 const hold=(id,k)=>{const el=document.getElementById(id);el.onpointerdown=()=>keys[k]=true;el.onpointerup=el.onpointerleave=()=>keys[k]=false};
 hold('leftBtn','left');hold('rightBtn','right');
+function jump(){if(playing&&py===0)vy=-13}
+document.getElementById('jumpBtn').onclick=jump;
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();jump()}});
 cv.onpointermove=e=>{const r=cv.getBoundingClientRect();const nx=Math.max(0,Math.min(836,(e.clientX-r.left)/r.width*960-62));if(nx<px-2)face=-1;if(nx>px+2)face=1;px=nx};
 dog.onload=()=>{makeSprite();draw()};draw();
 document.getElementById('useChar').onclick=()=>{
@@ -283,5 +346,38 @@ document.getElementById('useChar').onclick=()=>{
  document.getElementById('charLabel').textContent='Playing as PIT PACK #'+id+' 🐾';
  draw();
 };
+
+// ---- Upgrade Lab ----
+const LEVELS=[{n:'Pup',cost:0,aura:'#b6ff00',crown:''},{n:'Guard',cost:100,aura:'#00e5ff',crown:'⭐'},{n:'Alpha',cost:250,aura:'#6c26ff',crown:'🔥'},{n:'King',cost:500,aura:'#ff6b00',crown:'👑'},{n:'Legend',cost:1000,aura:'#ffe600',crown:'👑✨'}];
+let curToken=1;
+const getPoints=()=>+(localStorage.getItem('pitpack-points')||0);
+function addPoints(n){localStorage.setItem('pitpack-points',getPoints()+n);renderUpgrade()}
+const getLevel=id=>+(localStorage.getItem('pitpack-level-'+id)||1);
+function renderUpgrade(){
+ const lv=getLevel(curToken),pts=getPoints();
+ document.getElementById('points').textContent=pts;
+ document.getElementById('upImg').src='nft/'+curToken+'.png';
+ document.getElementById('upToken').textContent='PIT PACK #'+curToken;
+ const L=LEVELS[lv-1];
+ document.getElementById('upAura').style.setProperty('--aura',L.aura);
+ document.getElementById('upCrown').textContent=L.crown;
+ document.getElementById('upBadge').textContent='LV.'+lv+' '+L.n.toUpperCase();
+ document.getElementById('levels').innerHTML=LEVELS.map((x,i)=>
+  `<div class="level ${i+1===lv?'on':''}"><b>LV.${i+1} ${x.n}</b><span>${i===0?'Start':x.cost+' pts'} ${i+1<lv?'✓':i+1===lv?'← you':''}</span></div>`).join('');
+ const btn=document.getElementById('upgradeBtn');
+ if(lv>=5){btn.disabled=true;btn.textContent='👑 MAX LEVEL'}
+ else{btn.disabled=pts<LEVELS[lv].cost;btn.textContent='⬆ Upgrade to LV.'+(lv+1)+' '+LEVELS[lv].n+' ('+LEVELS[lv].cost+' pts)'}
+}
+document.getElementById('upgradeBtn').onclick=()=>{
+ const lv=getLevel(curToken);if(lv>=5)return;const cost=LEVELS[lv].cost;
+ if(getPoints()<cost)return;
+ localStorage.setItem('pitpack-points',getPoints()-cost);
+ localStorage.setItem('pitpack-level-'+curToken,lv+1);
+ document.getElementById('upMsg').textContent='🎉 PIT PACK #'+curToken+' evolved to LV.'+(lv+1)+' '+LEVELS[lv].n+'!';
+ renderUpgrade();draw();
+};
+const _useChar=document.getElementById('useChar').onclick;
+document.getElementById('useChar').onclick=()=>{_useChar();curToken=Math.max(1,Math.min(3333,parseInt(document.getElementById('charId').value)||1));renderUpgrade()};
+renderUpgrade();
 </script>
 </body></html>
